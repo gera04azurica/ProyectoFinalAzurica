@@ -1,0 +1,73 @@
+.ilc-listado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+}
+
+.ilc-card {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 20px;
+  background: #fff;
+  min-width: 220px;
+  max-width: 250px;
+  text-align: center;
+  box-shadow: 0 2px 10px #0001;
+  position: relative;
+  transition: box-shadow 0.2s;
+}
+
+.ilc-card:hover {
+  box-shadow: 0 4px 16px #27306c30;
+}
+
+.ilc-img {
+  height: 110px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.ilc-precio {
+  margin: 6px 0;
+  font-weight: 600;
+}
+
+.ilc-desc {
+  font-size: 0.92em;
+}
+
+.ilc-contenido {
+  font-size: 0.82em;
+  color: #888;
+}
+
+.ilc-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #27306c;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 6px 12px;
+  border: 1px solid #27306c;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.ilc-link:hover {
+  background: #27306c;
+  color: #fff;
+}
+@media (max-width: 600px) {
+  .ilc-listado {
+    flex-direction: column;
+    gap: 14px;
+    padding: 0 6vw;
+  }
+
+  .ilc-card {
+    min-width: unset;
+    max-width: 100%;
+    padding: 14px;
+  }
+}

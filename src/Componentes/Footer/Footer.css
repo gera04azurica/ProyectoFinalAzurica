@@ -1,0 +1,30 @@
+.footer-main {
+  background: #f5f6fa;
+  color: #27306c;
+  padding: 32px 0 10px 0;
+  text-align: center;
+  border-top: 1px solid #e6e6e6;
+  margin-top: 36px;
+}
+
+.footer-content {
+  margin-bottom: 14px;
+}
+
+.footer-direccion {
+  font-size: 1em;
+  margin: 4px 0 14px 0;
+  color: #333b61;
+}
+
+.footer-copy {
+  font-size: 0.97em;
+  color: #888ca0;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .footer-main {
+    padding: 20px 0 6px 0;
+  }
+}

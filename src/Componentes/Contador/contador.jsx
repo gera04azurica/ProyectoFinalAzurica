@@ -1,5 +1,5 @@
 export const Contador = () => {
     return <div>
-        <h2>Ésto es un contador</h2>
+        <h2>Ésto es el contador</h2>
     </div>
 }

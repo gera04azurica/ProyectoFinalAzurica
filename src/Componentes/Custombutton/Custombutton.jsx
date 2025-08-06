@@ -1,15 +1,12 @@
-export const Custombutton = ({ texto, unaFuncion }) => {
-  const styles = {
-    backgroundColor: "blue",
-    color: "white",
-    padding: "12px 10px",
-    border: "none",
-    borderRadius: "5px"
-  };
+import "./Custombutton.css";
 
+const Custombutton = ({ texto, unaFuncion }) => {
   return (
-    <button style={styles} onClick={unaFuncion}>
+    <button className="custom-btn" onClick={unaFuncion}>
       {texto}
     </button>
   );
 };
+
+export default Custombutton;
+

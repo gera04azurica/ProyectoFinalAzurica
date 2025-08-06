@@ -1,0 +1,96 @@
+.idc-detalle-container {
+  min-height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 0 40px 0;
+  background: #f9faff;
+}
+
+.idc-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 32px #27306c16;
+  padding: 38px 38px 32px 38px;
+  min-width: 300px;
+  max-width: 370px;
+  width: 100%;
+  text-align: center;
+  border: 1.5px solid #e2e5f5;
+  margin-top: 30px;
+  margin-bottom: 24px;
+}
+
+.idc-img {
+  height: 135px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 17px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px #27306c18;
+  background: #f5f7fb;
+  padding: 10px;
+}
+
+.idc-nombre {
+  color: #27306c;
+  font-size: 1.35em;
+  margin-bottom: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.idc-precio {
+  font-size: 1.7em;
+  color: #27306c;
+  margin: 10px 0 14px 0;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.idc-desc {
+  font-size: 1.07em;
+  margin: 16px 0 4px 0;
+  color: #222;
+}
+
+.idc-contenido {
+  font-size: 0.97em;
+  color: #888;
+  margin-bottom: 18px;
+}
+
+.idc-btn {
+  background: #27306c;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 32px;
+  font-size: 1.07em;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 14px;
+  box-shadow: 0 2px 8px #27306c17;
+  transition: background 0.19s;
+}
+
+.idc-btn:hover {
+  background: #19204b;
+}
+
+@media (max-width: 700px) {
+  .idc-detalle-container {
+    padding: 8vw 0 8vw 0;
+  }
+  .idc-card {
+    padding: 18px 6vw;
+    margin-top: 16px;
+    min-width: unset;
+    max-width: 98vw;
+  }
+  .idc-img {
+    height: 80px;
+    padding: 7px;
+  }
+}
+

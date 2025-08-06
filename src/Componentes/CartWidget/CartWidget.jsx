@@ -1,7 +1,14 @@
 import cartIcon from "../../assets/carrito.png";
+import "./CartWidget.css";
 
-export const CartWidget = () => {
+const CartWidget = () => {
   return (
-    <img src={cartIcon} alt="Carrito de compras" style={{ height: "30px", cursor: "pointer" }} />
+    <img
+      src={cartIcon}
+      alt="Carrito de compras"
+      className="cart-widget-icon"
+    />
   );
 };
+
+export default CartWidget;

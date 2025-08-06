@@ -1,0 +1,17 @@
+.custom-btn {
+  background: #27306c;
+  color: #fff;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 7px;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s, box-shadow 0.18s;
+  box-shadow: 0 2px 8px #27306c14;
+}
+
+.custom-btn:hover {
+  background: #19204b;
+  box-shadow: 0 4px 12px #27306c25;
+}

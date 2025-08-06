@@ -1,0 +1,10 @@
+.cart-widget-icon {
+  height: 30px;
+  cursor: pointer;
+  filter: drop-shadow(0 0 6px #27306c22);
+  transition: transform 0.18s;
+}
+.cart-widget-icon:hover {
+  transform: scale(1.07);
+  filter: drop-shadow(0 0 10px #27306c44);
+}
