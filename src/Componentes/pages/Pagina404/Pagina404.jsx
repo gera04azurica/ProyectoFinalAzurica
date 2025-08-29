@@ -3,16 +3,17 @@ import "./Pagina404.css";
 
 const Pagina404 = () => {
   return (
-    <div className="notfound-container">
-      <h1 className="notfound-titulo">404</h1>
+    <main className="notfound-container" role="main" aria-labelledby="titulo-404">
+      <h1 id="titulo-404" className="notfound-titulo">404</h1>
       <p className="notfound-texto">
-        Perdón, la página que buscás no existe.<br />
-        <Link to="/" className="notfound-link">
-          Volver al inicio
-        </Link>
+        La página que buscás no existe o fue movida.
       </p>
-    </div>
+      <Link to="/" className="notfound-link">
+        Volver al inicio
+      </Link>
+    </main>
   );
 };
 
 export default Pagina404;
+

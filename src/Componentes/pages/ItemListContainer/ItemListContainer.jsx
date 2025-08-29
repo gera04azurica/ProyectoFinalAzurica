@@ -1,46 +1,69 @@
 import { useEffect, useState } from "react";
-import productsMock from "../../../productsMock"; 
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { db } from "../../../firebaseConfig";
+import ProductCart from "../../productCart/ProductCart";
 import "./ItemListContainer.css";
 
 const ItemListContainer = () => {
+  const { nombre } = useParams(); // categoría en la URL
   const [items, setItems] = useState([]);
-  const { nombre } = useParams();
+  const [status, setStatus] = useState("loading"); // loading | ready | empty | error
 
   useEffect(() => {
-    const getProducts = new Promise((resolve) => {
-      setTimeout(() => {
-        if (nombre) {
-          resolve(productsMock.filter((producto) => producto.categoria === nombre));
-        } else {
-          resolve(productsMock);
-        }
-      }, 800);
-    });
+    let active = true;
 
-    getProducts.then((res) => setItems(res));
+    const fetchProducts = async () => {
+      try {
+        setStatus("loading");
+
+        const productosCollection = collection(db, "products");
+        const q = nombre
+          ? query(productosCollection, where("categoria", "==", nombre))
+          : productosCollection;
+
+        const snap = await getDocs(q);
+        if (!active) return;
+
+        const productos = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        setItems(productos);
+        setStatus(productos.length ? "ready" : "empty");
+      } catch (e) {
+        console.error("Error obteniendo productos:", e);
+        if (active) setStatus("error");
+      }
+    };
+
+    fetchProducts();
+    return () => {
+      active = false;
+    };
   }, [nombre]);
 
+  if (status === "loading") return <div className="ilc-loading">Cargando productos…</div>;
+  if (status === "error") return <div className="ilc-error">No se pudieron cargar los productos.</div>;
+  if (status === "empty")
+    return (
+      <div className="ilc-empty">
+        <h1>Mis productos {nombre ? `- ${nombre}` : ""}</h1>
+        <p>No hay productos para mostrar.</p>
+      </div>
+    );
+
   return (
-    <div>
+    <section className="ilc-wrapper">
       <h1>Mis productos {nombre ? `- ${nombre}` : ""}</h1>
+
       <div className="ilc-listado">
-        {items.length === 0 && <p>No hay productos para mostrar.</p>}
         {items.map((product) => (
-          <div key={product.id} className="ilc-card">
-            <img src={product.imagen} alt={product.nombre} className="ilc-img" />
-            <h3>{product.nombre}</h3>
-            <p className="ilc-precio">${product.precio}</p>
-            <p className="ilc-desc">{product.descripcion}</p>
-            <p className="ilc-contenido">{product.contenido}</p>
-            <Link to={`/detalle/${product.id}`} className="ilc-link">
-              Ver detalle
-            </Link>
-          </div>
+          <ProductCart key={product.id} product={product} />
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 
 export default ItemListContainer;
+
+
+

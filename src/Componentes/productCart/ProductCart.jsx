@@ -1,15 +1,30 @@
-import {link} from  "react-router";
+import { Link } from "react-router-dom";
 
-const ProductCart = ({product}) => {
-    const {id, nombre, precio, imagen} = product;
-    return (
-            <div className="product-card">
-              <h2> {nombre}</h2>     
-              <h2> {descripcion} </h2>
-              <img src={imagen} alt={nombre} />
-              <p>Precio: ${precio}</p>
-              <link to="`/detalle/${id}`"> Ir al detalle</link>            
-            </div>
-            );
-};   
+const ProductCart = ({ product }) => {
+  if (!product) return null;
+
+  const { id, nombre, precio, descripcion, imageUrl, imagen } = product;
+  const img = imageUrl || imagen || "";
+  const formatPrice = (n) =>
+    new Intl.NumberFormat("es-UY", { style: "currency", currency: "UYU" })
+      .format(Number(n || 0));
+
+  return (
+    <article className="product-card">
+      {img && <img src={img} alt={nombre} className="product-card__img" />}
+
+      <h3 className="product-card__title">{nombre}</h3>
+
+      {descripcion && <p className="product-card__desc">{descripcion}</p>}
+
+      <p className="product-card__price">{formatPrice(precio)}</p>
+
+      <Link to={`/detalle/${id}`} className="product-card__link">
+        Ver detalle
+      </Link>
+    </article>
+  );
+};
+
 export default ProductCart;
+
